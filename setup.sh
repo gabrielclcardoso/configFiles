@@ -199,14 +199,14 @@ echo "--> Configuring Mise & Tensaku..."
 link_file "$DOTFILES_DIR/mise/config.toml" "$HOME/.config/mise/config.toml"
 link_file "$DOTFILES_DIR/tensaku/config.toml" "$HOME/.config/tensaku/config.toml"
 
-# --- User CLI Shims ---
-echo "--> Configuring CLI Shims..."
-link_file "$DOTFILES_DIR/bin/gemini" "$HOME/.local/bin/gemini"
-chmod +x "$DOTFILES_DIR/bin/gemini"
-
 # --- 42 ---
 echo "--> Configuring 42..."
 link_file "$DOTFILES_DIR/42/RNCP7/GEMINI.md" "$HOME/Work/42/RNCP7/GEMINI.md"
+
+# --- Agent Skills ---
+echo "--> Configuring Agent Skills..."
+link_file "$DOTFILES_DIR/.agents/skills/dotfiles-sync" "$HOME/.gemini/config/skills/dotfiles-sync"
+link_file "$DOTFILES_DIR/.agents/skills/dotfiles-sync" "$HOME/.agents/skills/dotfiles-sync"
 
 # --- Live Reloading (if in active Omarchy session) ---
 if command -v hyprctl &>/dev/null && [ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
