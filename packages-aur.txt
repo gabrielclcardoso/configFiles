@@ -1,1 +1,3 @@
 brave-bin
+nym-vpn-app-bin
+nym-vpnd-bin

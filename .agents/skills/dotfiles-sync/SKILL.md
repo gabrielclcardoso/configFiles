@@ -16,11 +16,11 @@ This workflow keeps desktop and laptop synchronized through `/home/gcorreia/Work
 1. **Never run `./setup.sh` blindly before `./import.sh`.**
    `omarchy-shell` (`atomicWrites: true`) and `mise` (`mise use` / `unuse`) replace symlinks with regular files when saving changes. Running `setup.sh` first moves those regular files to `~/.config/dotfiles_backup_*` and overwrites them with potentially older repo copies.
 2. **Respect the three config buckets:**
-   - **Symlinked shared configs:** `hypr/{hyprland,input,bindings}.lua`, `kitty/`, `nvim/`, `git/`, `.bash_aliases`, `.XCompose`, `electron-flags.conf`, `tensaku/`, `omarchy/shell.toml`, `omarchy/b3-tracker.json`, `omarchy/defaults/agent`, `omarchy/themes/*`, `42/RNCP7/GEMINI.md`, `.agents/skills/dotfiles-sync`.
+   - **Symlinked shared configs:** `hypr/{hyprland,input,bindings}.lua`, `kitty/`, `nvim/`, `git/`, `environment.d/90-gcr-ssh-agent.conf`, `.bash_aliases`, `.XCompose`, `electron-flags.conf`, `tensaku/`, `omarchy/shell.toml`, `omarchy/b3-tracker.json`, `omarchy/defaults/agent`, `omarchy/themes/*`, `42/RNCP7/GEMINI.md`, `.agents/skills/dotfiles-sync`.
    - **App-mutated shared configs:** `omarchy/shell.json`, `mise/config.toml`. Always inspect diffs between `~/.config/...` and the repo before syncing.
    - **Machine-local (untracked):** `~/.config/hypr/monitors.lua`, `~/.config/hypr/looknfeel.lua`, `~/.config/hypr/autostart.lua`, `~/.bash_secrets`, `~/.local/state/omarchy/`.
-3. **Keep Omarchy's lazy mise tools clean:**
-   Omarchy declares default CLI tools (`codex`, `gh`, `node`, `pi`, `antigravity-cli`, etc.) in `/etc/mise/conf.d/omarchy-tools.toml`. Only keep overrides in `mise/config.toml` that you intentionally manage yourself (like `go = "latest"`), so you don't disable Omarchy's lazy auto-updates.
+3. **Keep mise tools intentional:**
+   Omarchy's `/etc/mise/conf.d/omarchy-tools.toml` no longer declares lazy mise tools (CLI tools like `codex`, `gh`, and `pi` are now Arch packages). Keep intentionally managed runtimes and tools (such as `go = "latest"` or pinned `node`) in `mise/config.toml`.
 4. **Keep one branch (`master`):**
    If a shared file needs a desktop-only or laptop-only tweak, guard it by hostname (`io.popen("uname -n"):read("*l")` in Hyprland Lua, `$(hostname)` in shell scripts) rather than maintaining per-machine git branches.
 

@@ -7,7 +7,7 @@ For the full step-by-step sync runbook, use the **`dotfiles-sync`** skill ([.age
 ## Configuration Buckets
 
 1. **Shared, hand-edited configs (symlinked by `setup.sh`):**
-   - `hypr/{hyprland,input,bindings}.lua`, `kitty/kitty.conf`, `nvim/`, `git/config`, `.bash_aliases`, `.XCompose`, `electron-flags.conf`, `tensaku/config.toml`, `omarchy/shell.toml`, `omarchy/b3-tracker.json`, `omarchy/defaults/agent`, `omarchy/themes/*`, `42/RNCP7/GEMINI.md`, `.agents/skills/dotfiles-sync`.
+   - `hypr/{hyprland,input,bindings}.lua`, `kitty/kitty.conf`, `nvim/`, `git/config`, `environment.d/90-gcr-ssh-agent.conf`, `.bash_aliases`, `.XCompose`, `electron-flags.conf`, `tensaku/config.toml`, `omarchy/shell.toml`, `omarchy/b3-tracker.json`, `omarchy/defaults/agent`, `omarchy/themes/*`, `42/RNCP7/GEMINI.md`, `.agents/skills/dotfiles-sync`.
 2. **App-mutated configs (symlinks broken by atomic writes):**
    - `omarchy/shell.json` (Omarchy shell uses `atomicWrites: true`) and `mise/config.toml` (`mise use -g` / `unuse -g`).
    - Whenever the GUI, `omarchy bar`, or `mise` modifies them on disk, the symlink in `~/.config/` is replaced by a regular file.
@@ -15,7 +15,7 @@ For the full step-by-step sync runbook, use the **`dotfiles-sync`** skill ([.age
 3. **Machine-specific / untracked files (do NOT add to this repo):**
    - `~/.config/hypr/monitors.lua`, `~/.config/hypr/looknfeel.lua`, `~/.config/hypr/autostart.lua`, `~/.bash_secrets`, `~/.local/state/omarchy/`.
    - Keep `omarchy update` independent on each machine.
-   - Do not re-add Omarchy's lazy default tools from `/etc/mise/conf.d/omarchy-tools.toml` (e.g. `codex`, `gh`, `pi`, `node`) as `"latest"` in `mise/config.toml`, or they will shadow Omarchy's auto-updating lazy shims.
+   - `/etc/mise/conf.d/omarchy-tools.toml` no longer declares lazy mise tools (CLI tools like `codex`, `gh`, and `pi` are now installed as Arch packages). Keep intentionally managed runtimes and tools (e.g. `go`, `node`) in `mise/config.toml`.
 
 ## Required Sync Rules for Agents
 

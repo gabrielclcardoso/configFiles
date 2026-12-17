@@ -118,6 +118,18 @@ link_file "$DOTFILES_DIR/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
 echo "--> Configuring Git..."
 link_file "$DOTFILES_DIR/git/config" "$HOME/.config/git/config"
 
+# --- SSH Agent (GCR) ---
+echo "--> Configuring SSH Agent (GCR)..."
+link_file "$DOTFILES_DIR/environment.d/90-gcr-ssh-agent.conf" "$HOME/.config/environment.d/90-gcr-ssh-agent.conf"
+if command -v systemctl &>/dev/null && [ -f /usr/lib/systemd/user/gcr-ssh-agent.socket ]; then
+  if ! systemctl --user is-enabled gcr-ssh-agent.socket &>/dev/null; then
+    echo "--> Enabling and starting gcr-ssh-agent.socket..."
+    systemctl --user enable --now gcr-ssh-agent.socket
+  else
+    echo "  [OK] gcr-ssh-agent.socket already enabled"
+  fi
+fi
+
 # --- Omarchy Shell & Themes ---
 echo "--> Configuring Omarchy..."
 link_file "$DOTFILES_DIR/omarchy/shell.json" "$HOME/.config/omarchy/shell.json"

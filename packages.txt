@@ -1,13 +1,17 @@
 ansible
+calibre
 dnsmasq
 element-desktop
 keepassxc
 libvirt
+qbittorrent
 qemu-base
 qemu-desktop
 signal-desktop
 syncthing
 telegram-desktop
+tor
+torbrowser-launcher
 uv
 virt-manager
 wine

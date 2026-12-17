@@ -47,6 +47,7 @@ check_or_import "$DOTFILES_DIR/hypr/bindings.lua" "$HOME/.config/hypr/bindings.l
 check_or_import "$DOTFILES_DIR/hypr/hyprland.lua" "$HOME/.config/hypr/hyprland.lua"
 check_or_import "$DOTFILES_DIR/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
 check_or_import "$DOTFILES_DIR/git/config" "$HOME/.config/git/config"
+check_or_import "$DOTFILES_DIR/environment.d/90-gcr-ssh-agent.conf" "$HOME/.config/environment.d/90-gcr-ssh-agent.conf"
 check_or_import "$DOTFILES_DIR/omarchy/shell.json" "$HOME/.config/omarchy/shell.json"
 check_or_import "$DOTFILES_DIR/omarchy/shell.toml" "$HOME/.config/omarchy/shell.toml"
 check_or_import "$DOTFILES_DIR/omarchy/defaults/agent" "$HOME/.config/omarchy/defaults/agent"

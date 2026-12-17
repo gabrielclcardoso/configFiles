@@ -27,9 +27,3 @@ require("default.hypr.toggles")
 
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
-
--- Silence/hide the Delphi helper window for Pajek in Wine
-o.window({ class = "^pajek\\.exe$", title = "^Pajek$" }, {
-  workspace = "special silent",
-  no_focus = true,
-})
