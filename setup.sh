@@ -215,8 +215,16 @@ link_file "$DOTFILES_DIR/tensaku/config.toml" "$HOME/.config/tensaku/config.toml
 echo "--> Configuring 42..."
 link_file "$DOTFILES_DIR/42/RNCP7/GEMINI.md" "$HOME/Work/42/RNCP7/GEMINI.md"
 
-# --- Agent Skills ---
-echo "--> Configuring Agent Skills..."
+# --- Antigravity / Agent Config & Skills ---
+echo "--> Configuring Antigravity & Agent Skills..."
+link_file "$DOTFILES_DIR/gemini/AGENTS.md" "$HOME/.gemini/config/AGENTS.md"
+if [ -d "$DOTFILES_DIR/gemini/skills" ]; then
+  for skill_dir in "$DOTFILES_DIR/gemini/skills"/*; do
+    [ -d "$skill_dir" ] || continue
+    skill_name="$(basename "$skill_dir")"
+    link_file "$skill_dir" "$HOME/.gemini/config/skills/$skill_name"
+  done
+fi
 link_file "$DOTFILES_DIR/.agents/skills/dotfiles-sync" "$HOME/.gemini/config/skills/dotfiles-sync"
 link_file "$DOTFILES_DIR/.agents/skills/dotfiles-sync" "$HOME/.agents/skills/dotfiles-sync"
 

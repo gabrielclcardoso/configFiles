@@ -7,7 +7,7 @@ For the full step-by-step sync runbook, use the **`dotfiles-sync`** skill ([.age
 ## Configuration Buckets
 
 1. **Shared, hand-edited configs (symlinked by `setup.sh`):**
-   - `hypr/{hyprland,input,bindings}.lua`, `kitty/kitty.conf`, `nvim/`, `git/config`, `environment.d/90-gcr-ssh-agent.conf`, `.bash_aliases`, `.XCompose`, `electron-flags.conf`, `tensaku/config.toml`, `omarchy/shell.toml`, `omarchy/b3-tracker.json`, `omarchy/defaults/agent`, `omarchy/themes/*`, `42/RNCP7/GEMINI.md`, `.agents/skills/dotfiles-sync`.
+   - `hypr/{hyprland,input,bindings}.lua`, `kitty/kitty.conf`, `nvim/`, `git/config`, `environment.d/90-gcr-ssh-agent.conf`, `.bash_aliases`, `.XCompose`, `electron-flags.conf`, `tensaku/config.toml`, `omarchy/shell.toml`, `omarchy/b3-tracker.json`, `omarchy/defaults/agent`, `omarchy/themes/*`, `42/RNCP7/GEMINI.md`, `gemini/AGENTS.md`, `gemini/skills/*`, `.agents/skills/dotfiles-sync`.
 2. **App-mutated configs (symlinks broken by atomic writes):**
    - `omarchy/shell.json` (Omarchy shell uses `atomicWrites: true`) and `mise/config.toml` (`mise use -g` / `unuse -g`).
    - Whenever the GUI, `omarchy bar`, or `mise` modifies them on disk, the symlink in `~/.config/` is replaced by a regular file.

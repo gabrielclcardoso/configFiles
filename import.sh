@@ -63,6 +63,14 @@ check_or_import "$DOTFILES_DIR/electron-flags.conf" "$HOME/.config/electron-flag
 check_or_import "$DOTFILES_DIR/mise/config.toml" "$HOME/.config/mise/config.toml"
 check_or_import "$DOTFILES_DIR/tensaku/config.toml" "$HOME/.config/tensaku/config.toml"
 check_or_import "$DOTFILES_DIR/42/RNCP7/GEMINI.md" "$HOME/Work/42/RNCP7/GEMINI.md"
+check_or_import "$DOTFILES_DIR/gemini/AGENTS.md" "$HOME/.gemini/config/AGENTS.md"
+if [ -d "$DOTFILES_DIR/gemini/skills" ]; then
+  for skill_dir in "$DOTFILES_DIR/gemini/skills"/*; do
+    [ -d "$skill_dir" ] || continue
+    skill_name="$(basename "$skill_dir")"
+    check_or_import "$skill_dir" "$HOME/.gemini/config/skills/$skill_name"
+  done
+fi
 check_or_import "$DOTFILES_DIR/.agents/skills/dotfiles-sync" "$HOME/.gemini/config/skills/dotfiles-sync"
 check_or_import "$DOTFILES_DIR/.agents/skills/dotfiles-sync" "$HOME/.agents/skills/dotfiles-sync"
 

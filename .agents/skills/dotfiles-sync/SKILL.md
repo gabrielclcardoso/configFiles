@@ -16,7 +16,7 @@ This workflow keeps desktop and laptop synchronized through `/home/gcorreia/Work
 1. **Never run `./setup.sh` blindly before `./import.sh`.**
    `omarchy-shell` (`atomicWrites: true`) and `mise` (`mise use` / `unuse`) replace symlinks with regular files when saving changes. Running `setup.sh` first moves those regular files to `~/.config/dotfiles_backup_*` and overwrites them with potentially older repo copies.
 2. **Respect the three config buckets:**
-   - **Symlinked shared configs:** `hypr/{hyprland,input,bindings}.lua`, `kitty/`, `nvim/`, `git/`, `environment.d/90-gcr-ssh-agent.conf`, `.bash_aliases`, `.XCompose`, `electron-flags.conf`, `tensaku/`, `omarchy/shell.toml`, `omarchy/b3-tracker.json`, `omarchy/defaults/agent`, `omarchy/themes/*`, `42/RNCP7/GEMINI.md`, `.agents/skills/dotfiles-sync`.
+   - **Symlinked shared configs:** `hypr/{hyprland,input,bindings}.lua`, `kitty/`, `nvim/`, `git/`, `environment.d/90-gcr-ssh-agent.conf`, `.bash_aliases`, `.XCompose`, `electron-flags.conf`, `tensaku/`, `omarchy/shell.toml`, `omarchy/b3-tracker.json`, `omarchy/defaults/agent`, `omarchy/themes/*`, `42/RNCP7/GEMINI.md`, `gemini/AGENTS.md`, `gemini/skills/*`, `.agents/skills/dotfiles-sync`.
    - **App-mutated shared configs:** `omarchy/shell.json`, `mise/config.toml`. Always inspect diffs between `~/.config/...` and the repo before syncing.
    - **Machine-local (untracked):** `~/.config/hypr/monitors.lua`, `~/.config/hypr/looknfeel.lua`, `~/.config/hypr/autostart.lua`, `~/.bash_secrets`, `~/.local/state/omarchy/`.
 3. **Keep mise tools intentional:**

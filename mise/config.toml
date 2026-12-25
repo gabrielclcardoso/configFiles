@@ -1,6 +1,10 @@
 [tools]
 agy = "latest"
+arbitre = "latest"
+gitleaks = "latest"
 go = "latest"
 node = "26.14.0"
+shellcheck = "latest"
+terraform = "latest"
 
 [settings.upgrade]
