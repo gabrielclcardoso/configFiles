@@ -34,3 +34,6 @@ hl.unbind("SUPER + SHIFT + TAB")
 o.bind("SUPER + TAB", "Next window in group", hl.dsp.group.next())
 o.bind("SUPER + SHIFT + TAB", "Previous window in group", hl.dsp.group.prev())
 
+-- Toggle Vial / Corne keyboard layout watermark HUD
+o.bind("SUPER + SHIFT + K", "Toggle Vial HUD", "omarchy-shell gcorreia.vial-hud toggle")
+

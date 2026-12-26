@@ -66,6 +66,9 @@
           "id": "omarchy.keyboard-layout"
         },
         {
+          "id": "gcorreia.vial-hud"
+        },
+        {
           "barSensors": "cpu,gpu",
           "gpuStyle": "text",
           "id": "crmne.omastats",
@@ -106,6 +109,8 @@
     "lock": 300,
     "screensaver": 150
   },
-  "plugins": [],
+  "plugins": [
+    "gcorreia.vial-hud"
+  ],
   "version": 1
 }

@@ -143,6 +143,13 @@ if [ -d "$DOTFILES_DIR/omarchy/themes" ]; then
     link_file "$theme_dir" "$HOME/.config/omarchy/themes/$theme_name"
   done
 fi
+if [ -d "$DOTFILES_DIR/omarchy/plugins" ]; then
+  for plugin_dir in "$DOTFILES_DIR/omarchy/plugins"/*; do
+    [ -d "$plugin_dir" ] || continue
+    plugin_name="$(basename "$plugin_dir")"
+    link_file "$plugin_dir" "$HOME/.config/omarchy/plugins/$plugin_name"
+  done
+fi
 
 # Ensure third-party Omarchy shell plugins (e.g. OmaStats) are installed
 if [ ! -d "$HOME/.config/omarchy/plugins/crmne.omastats" ]; then

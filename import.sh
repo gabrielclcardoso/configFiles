@@ -59,6 +59,13 @@ if [ -d "$DOTFILES_DIR/omarchy/themes" ]; then
     check_or_import "$theme_dir" "$HOME/.config/omarchy/themes/$theme_name"
   done
 fi
+if [ -d "$DOTFILES_DIR/omarchy/plugins" ]; then
+  for plugin_dir in "$DOTFILES_DIR/omarchy/plugins"/*; do
+    [ -d "$plugin_dir" ] || continue
+    plugin_name="$(basename "$plugin_dir")"
+    check_or_import "$plugin_dir" "$HOME/.config/omarchy/plugins/$plugin_name"
+  done
+fi
 check_or_import "$DOTFILES_DIR/electron-flags.conf" "$HOME/.config/electron-flags.conf"
 check_or_import "$DOTFILES_DIR/mise/config.toml" "$HOME/.config/mise/config.toml"
 check_or_import "$DOTFILES_DIR/tensaku/config.toml" "$HOME/.config/tensaku/config.toml"

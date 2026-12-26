@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "gcorreia.vial-hud",
+  "name": "Vial HUD",
+  "version": "1.0.0",
+  "author": "gcorreia",
+  "description": "Click-through Vial / Corne keyboard layout watermark and bar controls.",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Vial HUD",
+    "description": "Toggle and configure the Vial keyboard layout watermark",
+    "category": "System",
+    "allowMultiple": false
+  }
+}
