@@ -7,7 +7,7 @@ description: >-
   implementing a milestone slice.
 ---
 
-# PR Review (Two-Lens Bounded Review)
+# Code Review (Two-Lens Bounded Review)
 
 Validate a milestone slice using two opposing read-only reviewers in parallel, reconcile their findings once, pause for user approval, and apply a single bounded fix pass. Never run an unbounded "loop until 0 errors" review cycle.
 
@@ -23,7 +23,12 @@ Inspect `AGENTS.md`, CI workflows (e.g. `.github/workflows/`), and project manif
 
 ### 2. Spawn Two Parallel Clean-Context Reviewers (Read-Only)
 
-Invoke both subagents **in parallel** using `invoke_subagent` with `TypeName: "self"`, `Model: "inherit"`, and `Workspace: "inherit"`. Both prompts must:
+Invoke both subagents **in parallel** using `invoke_subagent` with `TypeName: "research"` and `Workspace: "inherit"`:
+
+- **Reviewer A (`Contracts & Bugs Reviewer`):** `Model: "Gemini Neon (Medium)"` by default (use `"inherit"` only when the diff touches security/IAM, concurrency, or subtle math/crypto).
+- **Reviewer B (`Simplicity & YAGNI Reviewer`):** `Model: "Gemini Helium (High)"` (or `"flash"` if `Gemini Helium (High)` is unavailable).
+
+Both prompts must:
 
 - Explicitly forbid editing, creating, or deleting files, committing, or pushing.
 - Include Step 1's verification summary and the exact changed/untracked file list so reviewers do **not** re-run already-passing linters or probe missing host binaries.

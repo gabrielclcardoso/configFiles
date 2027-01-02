@@ -46,6 +46,32 @@ link_file() {
   echo "  [LINK] $dest -> $src"
 }
 
+sync_dir() {
+  local src="$1"
+  local dest="$2"
+
+  mkdir -p "$(dirname "$dest")"
+
+  # Convert legacy symlinks pointing to this repo cleanly without cluttering backups
+  if [ -L "$dest" ]; then
+    if [ "$(readlink -f "$dest")" = "$(readlink -f "$src")" ]; then
+      rm "$dest"
+    else
+      mkdir -p "$BACKUP_DIR"
+      echo "  [BACKUP] Moving existing $dest -> $BACKUP_DIR/"
+      mv "$dest" "$BACKUP_DIR/"
+    fi
+  elif [ -d "$dest" ] && diff -rq "$src" "$dest" >/dev/null 2>&1; then
+    echo "  [OK] Already synced: $dest"
+    return 0
+  elif [ -e "$dest" ]; then
+    rm -rf "$dest"
+  fi
+
+  cp -a "$src" "$dest"
+  echo "  [SYNC] $dest <- $src"
+}
+
 # --- Optional: Package Installation ---
 if [ "$INSTALL_PKGS" = "1" ]; then
   echo ""
@@ -218,22 +244,19 @@ echo "--> Configuring Mise & Tensaku..."
 link_file "$DOTFILES_DIR/mise/config.toml" "$HOME/.config/mise/config.toml"
 link_file "$DOTFILES_DIR/tensaku/config.toml" "$HOME/.config/tensaku/config.toml"
 
-# --- 42 ---
-echo "--> Configuring 42..."
-link_file "$DOTFILES_DIR/42/RNCP7/GEMINI.md" "$HOME/Work/42/RNCP7/GEMINI.md"
-
 # --- Antigravity / Agent Config & Skills ---
 echo "--> Configuring Antigravity & Agent Skills..."
 link_file "$DOTFILES_DIR/gemini/AGENTS.md" "$HOME/.gemini/config/AGENTS.md"
+# Copy global skills instead of symlinking so cross-repo read boundaries never block SKILL.md
 if [ -d "$DOTFILES_DIR/gemini/skills" ]; then
   for skill_dir in "$DOTFILES_DIR/gemini/skills"/*; do
     [ -d "$skill_dir" ] || continue
     skill_name="$(basename "$skill_dir")"
-    link_file "$skill_dir" "$HOME/.gemini/config/skills/$skill_name"
+    sync_dir "$skill_dir" "$HOME/.gemini/config/skills/$skill_name"
   done
 fi
-link_file "$DOTFILES_DIR/.agents/skills/dotfiles-sync" "$HOME/.gemini/config/skills/dotfiles-sync"
-link_file "$DOTFILES_DIR/.agents/skills/dotfiles-sync" "$HOME/.agents/skills/dotfiles-sync"
+sync_dir "$DOTFILES_DIR/.agents/skills/dotfiles-sync" "$HOME/.gemini/config/skills/dotfiles-sync"
+sync_dir "$DOTFILES_DIR/.agents/skills/dotfiles-sync" "$HOME/.agents/skills/dotfiles-sync"
 
 # --- Live Reloading (if in active Omarchy session) ---
 if command -v hyprctl &>/dev/null && [ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]; then

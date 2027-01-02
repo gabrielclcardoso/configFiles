@@ -15,8 +15,9 @@ This workflow keeps desktop and laptop synchronized through `/home/gcorreia/Work
 
 1. **Never run `./setup.sh` blindly before `./import.sh`.**
    `omarchy-shell` (`atomicWrites: true`) and `mise` (`mise use` / `unuse`) replace symlinks with regular files when saving changes. Running `setup.sh` first moves those regular files to `~/.config/dotfiles_backup_*` and overwrites them with potentially older repo copies.
-2. **Respect the three config buckets:**
-   - **Symlinked shared configs:** `hypr/{hyprland,input,bindings}.lua`, `kitty/`, `nvim/`, `git/`, `environment.d/90-gcr-ssh-agent.conf`, `.bash_aliases`, `.XCompose`, `electron-flags.conf`, `tensaku/`, `omarchy/shell.toml`, `omarchy/b3-tracker.json`, `omarchy/defaults/agent`, `omarchy/themes/*`, `42/RNCP7/GEMINI.md`, `gemini/AGENTS.md`, `gemini/skills/*`, `.agents/skills/dotfiles-sync`.
+2. **Respect the four config buckets:**
+   - **Symlinked shared configs:** `hypr/{hyprland,input,bindings}.lua`, `kitty/`, `nvim/`, `git/`, `environment.d/90-gcr-ssh-agent.conf`, `.bash_aliases`, `.XCompose`, `electron-flags.conf`, `tensaku/`, `omarchy/shell.toml`, `omarchy/b3-tracker.json`, `omarchy/defaults/agent`, `omarchy/themes/*`, `omarchy/plugins/*`, `gemini/AGENTS.md`.
+   - **Copied global skills:** `gemini/skills/*`, `.agents/skills/dotfiles-sync` (copied into `~/.gemini/config/skills/` and `~/.agents/skills/` by `./setup.sh` rather than symlinked, so Antigravity's cross-repo read boundary never blocks global skills).
    - **App-mutated shared configs:** `omarchy/shell.json`, `mise/config.toml`. Always inspect diffs between `~/.config/...` and the repo before syncing.
    - **Machine-local (untracked):** `~/.config/hypr/monitors.lua`, `~/.config/hypr/looknfeel.lua`, `~/.config/hypr/autostart.lua`, `~/.bash_secrets`, `~/.local/state/omarchy/`.
 3. **Keep mise tools intentional:**
@@ -28,10 +29,11 @@ This workflow keeps desktop and laptop synchronized through `/home/gcorreia/Work
 
 Run from `/home/gcorreia/Work/personal/configFiles`:
 
-1. **Check link status:**
+1. **Audit system drift (links, copied skills, packages, and mise tools):**
    ```bash
-   ./import.sh
+   ./.agents/skills/dotfiles-sync/scripts/audit-system.sh
    ```
+   *(Or run `./import.sh` alone if you only want link/skill status.)*
 2. **Reconcile any `[*] Regular file on system` entries before syncing:**
    For each non-symlinked file (typically `~/.config/omarchy/shell.json` or `~/.config/mise/config.toml`), inspect the diff against the repo copy:
    ```bash
@@ -52,7 +54,7 @@ Run from `/home/gcorreia/Work/personal/configFiles`:
    git status
    git diff
    ```
-   Confirm every tracked path reports `[OK] Symlinked`, then stage, commit, and push.
+   Confirm every tracked path reports `[OK] Symlinked` or `[OK] Synced`, then stage, commit, and push.
 
 ## Procedure B: Pull & Apply on the Other Machine
 
@@ -74,5 +76,5 @@ Run from `/home/gcorreia/Work/personal/configFiles`:
    ./setup.sh --install-pkgs
    ```
 4. **Validate:**
-   - Run `./import.sh` and confirm all paths report `[OK] Symlinked`.
+   - Run `./import.sh` and confirm all paths report `[OK] Symlinked` or `[OK] Synced`.
    - If Hyprland files changed, verify `hyprctl configerrors` prints nothing.
