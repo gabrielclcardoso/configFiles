@@ -1,7 +1,9 @@
 ansible
+bc
 calibre
 dnsmasq
 element-desktop
+google-cloud-cli
 keepassxc
 libvirt
 qbittorrent
